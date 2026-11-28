@@ -84,7 +84,7 @@ button{border:0;border-radius:13px;padding:15px 18px;font-size:16px;font-weight:
  <div class="section-title"><h3>エクストラデッキ</h3><span id="extraCount"></span></div>
  <div id="extraCards" class="cards"></div>
  <div class="note">カード画像は外部画像CDNから読み込みます。カード名をタップすると遊戯王公式カードデータベースの詳細ページを開きます。画像が表示されない場合もカード名のリンクは利用できます。</div>
- <div style="margin-top:16px"><button id="again" class="secondary">🎲 もう一度生成</button> <button id="imgBtn" class="secondary">🖼 画像を表示</button></div>
+ <div style="margin-top:16px"><button id="again" class="secondary">🎲 もう一度生成</button></div>
 </section>
 
 <div class="note">データ提供：YGOCDB（非公式）。カードデータはページに内蔵しています（更新されません）。禁止・制限カードを含め、同名カードは最大3枚。融合・シンクロ・エクシーズ・リンクモンスターはエクストラデッキに振り分けます。カードデータの網羅性・更新タイミングはデータ提供元に依存します。</div>
@@ -148,7 +148,7 @@ function cardElement(card){
  a.append(img,name,qty);return a;
 }
 function render(target,cards){const node=$(target);node.replaceChildren();if(!cards.length){const p=document.createElement('div');p.className='empty';p.textContent='なし';node.append(p);return}cards.forEach(c=>node.append(cardElement(c)))}
-let imgOn=false;
+let imgOn=true;
 const SRC=[id=>'https://images.ygoprodeck.com/images/cards_small/'+id+'.jpg',id=>IMG+id+'.jpg!half'];
 function loadOne(img){return new Promise(res=>{let s=0;const go=()=>{if(s>=SRC.length){img.style.display='none';res();return}img.src=SRC[s++](img.dataset.id)};img.onload=()=>res();img.onerror=go;go()})}
 async function loadImages(){
@@ -172,7 +172,7 @@ function generate(){
 }
 $('generate').addEventListener('click',generate);
 $('again').addEventListener('click',generate);
-$('imgBtn').addEventListener('click',()=>{imgOn=true;$('imgBtn').textContent='🖼 画像を読み込み中…';loadImages().then(()=>{$('imgBtn').textContent='🖼 画像を表示済み'})});
+
 
 function init(){
  const p=normalizeCards();mainPool=p.main;extraPool=p.extra;loaded=true;
